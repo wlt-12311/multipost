@@ -14,6 +14,7 @@ import ApiKeyConfig from './components/ApiKeyConfig';
 import OutputPanel from './components/OutputPanel';
 import LangSwitcher from './components/LangSwitcher';
 import VoiceoverTab from './components/VoiceoverTab';
+import AIAssistant from './components/AIAssistant';
 
 type Tab = 'rewrite' | 'voiceover';
 
@@ -230,6 +231,17 @@ export default function App() {
           )}
         </section>
       </main>
+
+      <AIAssistant
+        apiBaseUrl="/api/gateway"
+        siteName="多境"
+        pageContext="内容改写工具 - 多平台内容适配、音色转换"
+        quickActions={[
+          { label: '如何使用？', action: '如何使用多境进行内容改写？' },
+          { label: '配置API Key', action: '如何配置API Key？' },
+          { label: '支持哪些平台？', action: '支持哪些内容平台？' },
+        ]}
+      />
 
       <footer className="app-footer">
         <div className="footer-info">
