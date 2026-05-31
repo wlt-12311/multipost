@@ -61,6 +61,10 @@ const translations: Record<Lang, Record<string, string>> = {
 
     'footer.github': 'GitHub',
     'footer.contact': '联系',
+    'footer.star': '⭐ GitHub 加星',
+    'footer.cloud': '☁️ 云端版',
+
+    // Cloud CTA
 
     // Tones
     'tone.professional': '专业',
@@ -144,6 +148,8 @@ const translations: Record<Lang, Record<string, string>> = {
 
     'footer.github': 'GitHub',
     'footer.contact': 'Contact',
+    'footer.star': '⭐ Star on GitHub',
+    'footer.cloud': '☁️ Cloud Version',
 
     // Tones
     'tone.professional': 'Professional',

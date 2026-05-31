@@ -18,7 +18,7 @@ import AIAssistant from './components/AIAssistant';
 
 type Tab = 'rewrite' | 'voiceover';
 
-const SITE_URL = 'https://github.com/yuzhiran/multipost';
+const SITE_URL = 'https://github.com/wlt-12311/multipost';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<Tab>('rewrite');
@@ -247,7 +247,11 @@ export default function App() {
         <div className="footer-info">
           <span>{t(lang, 'app.footer')}</span>
           <span className="footer-links">
-            <a href="https://github.com/yuzhiran/multipost" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/wlt-12311/multipost" target="_blank" rel="noopener noreferrer">{t(lang, 'footer.star')}</a>
+            {' · '}
+            <a href="https://multiscene.yzrcloud.cn" target="_blank" rel="noopener noreferrer">{t(lang, 'footer.cloud')}</a>
+            {' · '}
+            <a href="https://github.com/wlt-12311/multipost" target="_blank" rel="noopener noreferrer">GitHub</a>
             {' · '}
             <a href="mailto:hello@yuzhiran.cn" rel="noopener noreferrer">{t(lang, 'footer.contact')}</a>
             {' · '}
