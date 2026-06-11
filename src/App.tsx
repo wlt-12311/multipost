@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import type { PlatformId, Tone, OutputEntry, AIConfig } from './types';
-import { DEFAULT_AI_CONFIG, PLATFORMS, TONES } from './types';
+import { DEFAULT_AI_CONFIG, PLATFORMS } from './types';
 import { callAI, validateConfig } from './lib/ai';
 import { buildSystemPrompt, buildUserMessage } from './lib/prompts';
 import { loadConfig, saveConfig } from './lib/storage';
@@ -191,7 +191,7 @@ export default function App() {
           <a className="github-link" href={SITE_URL} target="_blank" rel="noopener noreferrer">⭐ Star</a>
           <a
             className="github-link"
-            href="#"
+            href={SITE_URL}
             target="_blank"
             rel="noopener noreferrer"
           >

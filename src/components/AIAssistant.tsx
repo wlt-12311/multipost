@@ -115,9 +115,13 @@ export default function AIAssistant({
     try {
       const systemPrompt = `你是${siteName}的AI助手，平台内置的帮助系统。回答关于如何使用平台功能的问题。${pageContext ? `当前页面：${pageContext}。` : ''}回答要简洁、准确、友好。用中文回复。如果对方想执行某个操作，就告诉用户具体怎么操作。`;
 
+      const token = localStorage.getItem('token');
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+
       const res = await fetch(`${apiBaseUrl}/v1/assistant/chat`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           system_prompt: systemPrompt,
           messages: newMessages.map(m => ({ role: m.role, content: m.content })),
@@ -160,9 +164,13 @@ export default function AIAssistant({
     try {
       const systemPrompt = `你是${siteName}的AI助手，平台内置的帮助系统。回答关于如何使用平台功能的问题。${pageContext ? `当前页面：${pageContext}。` : ''}回答要简洁、准确、友好。用中文回复。`;
 
+      const token = localStorage.getItem('token');
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
+
       const res = await fetch(`${apiBaseUrl}/v1/assistant/chat`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           system_prompt: systemPrompt,
           messages: newMessages.map(m => ({ role: m.role, content: m.content })),

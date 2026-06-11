@@ -23,7 +23,7 @@ export default function ApiKeyConfig({ config, onChange }: Props) {
   const handleProviderChange = (provider: string) => {
     const preset = PROVIDER_PRESETS[provider];
     if (preset) {
-      onChange({ ...config, provider: provider as any, baseUrl: preset.baseUrl, model: preset.models[0] || '' });
+      onChange({ ...config, provider: provider as AIConfig['provider'], baseUrl: preset.baseUrl, model: preset.models[0] || '' });
     }
   };
 

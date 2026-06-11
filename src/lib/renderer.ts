@@ -20,8 +20,15 @@ export function renderMarkdown(text: string): string {
     // Italic: *text* (but not inside words and not markdown list items)
     .replace(/(?<![*])\*([^*\n]+?)\*(?![*])/g, '<em>$1</em>')
 
-    // Links: [text](url)
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
+    // Links: [text](url) — protocol whitelist to block javascript:/data: XSS
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, text, url) => {
+      const trimmed = url.trim();
+      if (/^(https?:\/\/|mailto:)/i.test(trimmed)) {
+        return `<a href="${trimmed}" target="_blank" rel="noopener noreferrer">${text}</a>`;
+      }
+      // protocol-relative or unknown protocol → render as plain text to prevent XSS
+      return text;
+    })
 
     // Blockquotes: > text (must be at start of line)
     .split('\n')
