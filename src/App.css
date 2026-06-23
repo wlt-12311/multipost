@@ -261,6 +261,23 @@ body {
   font-size: 0.7rem;
   font-weight: bold;
 }
+.yunfan-register-link {
+  display: block;
+  text-align: center;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, rgba(102,126,234,.12), rgba(118,75,162,.12));
+  border: 1px solid rgba(102,126,234,.3);
+  border-radius: 6px;
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all .2s;
+}
+.yunfan-register-link:hover {
+  background: linear-gradient(135deg, rgba(102,126,234,.25), rgba(118,75,162,.25));
+  border-color: var(--accent);
+}
 .clear-btn {
   background: transparent;
   border: 1px solid var(--red);

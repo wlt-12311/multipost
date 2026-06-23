@@ -55,10 +55,29 @@ export default function ApiKeyConfig({ config, onChange }: Props) {
             </select>
           </div>
           {isYunfan ? (
-            <div className="yunfan-status">
-              <span className="yunfan-status-icon">✓</span>
-              <span>{t(lang, 'config.yunfan.connected')}</span>
-            </div>
+            <>
+              <div className="yunfan-status">
+                <span className="yunfan-status-icon">✓</span>
+                <span>{t(lang, 'config.yunfan.connected')}</span>
+              </div>
+              <div className="field-row">
+                <label>{t(lang, 'config.apiKey')}</label>
+                <input
+                  type="password"
+                  value={config.apiKey}
+                  onChange={e => update({ apiKey: e.target.value })}
+                  placeholder={t(lang, 'config.apiKey.placeholder')}
+                />
+              </div>
+              {!config.apiKey && (
+                <a className="yunfan-register-link" href="https://ai.yzrcloud.cn" target="_blank" rel="noopener noreferrer">
+                  {t(lang, 'config.yunfan.register')}
+                </a>
+              )}
+              {config.apiKey && (
+                <button className="clear-btn" onClick={handleClear}>{t(lang, 'config.clear')}</button>
+              )}
+            </>
           ) : (
             <>
               <div className="field-row">
